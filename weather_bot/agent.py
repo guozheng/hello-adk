@@ -1,7 +1,6 @@
 # @title Import libraries
-import os
 import asyncio
-from google.adk.agents.llm_agent import Agent
+from google.adk.agents import Agent
 from google.adk.sessions.in_memory_session_service import InMemorySessionService
 from google.adk.runners import Runner
 from google.genai import types
@@ -11,7 +10,7 @@ import warnings
 warnings.filterwarnings("ignore")
 
 import logging
-logging.basicConfig(level=logging.ERROR)
+logging.basicConfig(level=logging.INFO)
 
 import dotenv
 dotenv.load_dotenv()
@@ -39,7 +38,7 @@ def get_weather(city: str) -> dict:
     
     return {
         "status": "error",
-        "message": "City not found"
+        "error_message": "City not found"
     }
 
 
@@ -81,16 +80,15 @@ async def run_query(query: str, user_id: str, session_id: str):
     async for event in runner.run_async(user_id=user_id, session_id=session_id, new_message=content):
         if event.is_final_response():
             if event.content and event.content.parts:
-                for part in event.content.parts:
-                    if part.text:
-                        response = part.text
+                response = "".join(p.text for p in event.content.parts if p.text)
             elif event.actions and event.actions.escalate:
-                response = f"Agent escalated: {event.error_message} or 'No specific message'"
+                response = f"Agent escalated: {event.error_message or 'No specific message'}"
             else:
                 response = "No response from agent"
             break
 
     print(f"Agent response: {response}\n")
+    return response
 
 async def main():
     await session_service.create_session(
