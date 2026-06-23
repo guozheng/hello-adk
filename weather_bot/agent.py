@@ -5,6 +5,7 @@ from google.adk.agents.llm_agent import Agent
 from google.adk.sessions.in_memory_session_service import InMemorySessionService
 from google.adk.runners import Runner
 from google.genai import types
+from util.constant import USER_ID, SESSION_ID
 
 import warnings
 warnings.filterwarnings("ignore")
@@ -43,8 +44,6 @@ def get_weather(city: str) -> dict:
 
 
 APP_NAME = "weather_agent"
-USER_ID = "user_id"
-SESSION_ID = "session_id"
 
 root_agent = Agent(
     model='gemini-2.5-flash',

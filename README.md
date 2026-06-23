@@ -39,7 +39,7 @@ Navigate to http://localhost:<port> in your browser.
 For some agent that has main(), you can run it directly with:
 
 ```bash
-uv run <directory>/agent.py
+uv run python -m <directory>.agent
 ```
 
 The behavior might be different from running the agent with adk run.
